@@ -1,0 +1,14 @@
+package com.example.demo.repository;
+
+public interface DealRepository extends JpaRepository<Deal, Long> {
+	
+	  Optional<Deal> findByDealId(String dealId);
+	    List<Deal> findByCreatedBy(User createdBy);
+	    List<Deal> findByAssignedTo(User assignedTo);
+	    List<Deal> findByCurrentStage(Deal.DealStage stage);
+	    List<Deal> findByDealType(Deal.DealType type);
+	    List<Deal> findBySector(String sector);
+	    List<Deal> findByIsArchivedFalse();
+	    Page<Deal> findByIsArchivedFalse(Pageable pageable);
+
+}

@@ -1,0 +1,20 @@
+deal-pipeline-backend/
+├── src/
+│   ├── main/
+│   │   ├── java/com/dealpipeline/
+│   │   │   ├── DealPipelineApplication.java
+│   │   │   ├── config/
+│   │   │   ├── controller/
+│   │   │   ├── dto/
+│   │   │   ├── entity/
+│   │   │   ├── repository/
+│   │   │   ├── service/
+│   │   │   ├── security/
+│   │   │   └── exception/
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       └── db/migration/
+│   └── test/
+├── pom.xml
+├── Dockerfile
+└── docker-compose.yml

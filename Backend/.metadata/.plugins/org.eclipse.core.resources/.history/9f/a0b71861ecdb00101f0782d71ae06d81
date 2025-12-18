@@ -1,0 +1,25 @@
+package com.example.demo.repository;
+
+
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface DealRepository extends JpaRepository<Deal, Long> {
+	
+	  Optional<Deal> findByDealId(String dealId);
+	    List<Deal> findByCreatedBy(User createdBy);
+	    List<Deal> findByAssignedTo(User assignedTo);
+	    List<Deal> findByCurrentStage(Deal.DealStage stage);
+	    List<Deal> findByDealType(Deal.DealType type);
+	    List<Deal> findBySector(String sector);
+	    List<Deal> findByIsArchivedFalse();
+	    Page<Deal> findByIsArchivedFalse(Pageable pageable);
+
+}

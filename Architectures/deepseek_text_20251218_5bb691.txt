@@ -1,0 +1,14 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          COMPLETE SYSTEM ARCHITECTURE                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐        │
+│  │   Angular 18    │    │   Spring Boot   │    │     MySQL       │        │
+│  │     Frontend    │◄──►│     Backend     │◄──►│    Database     │        │
+│  │                 │    │                 │    │                 │        │
+│  │  • Components   │    │  • Controllers  │    │  • Tables       │        │
+│  │  • Services     │    │  • Services     │    │  • Views        │        │
+│  │  • Guards       │    │  • Repositories │    │  • Procedures   │        │
+│  │  • Interceptors │    │  • Security     │    │  • Triggers     │        │
+│  │  • Material UI  │    │  • JPA/Hibernate│    │  • Indexes      │        │
+│  └─────────────────┘    └─────────────────┘    └─────────────────┘        │
+└─────────────────────────────────────────────────────────────────────────────┘

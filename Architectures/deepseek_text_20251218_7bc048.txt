@@ -1,0 +1,135 @@
+deal-pipeline-portal/
+├── docker-compose.yml                    # Complete container orchestration
+├── .env                                  # Environment variables
+├── README.md                             # Project documentation
+│
+├── backend/                              # Spring Boot 3.x Application
+│   ├── src/main/java/com/dealpipeline/
+│   │   ├── DealPipelineApplication.java  # Main application class
+│   │   ├── config/
+│   │   │   ├── SecurityConfig.java       # JWT + Spring Security config
+│   │   │   ├── MongoConfig.java          # MongoDB configuration
+│   │   │   ├── CorsConfig.java           # CORS configuration
+│   │   │   └── WebConfig.java            # Web MVC configuration
+│   │   ├── controller/
+│   │   │   ├── AuthController.java       # /api/auth/**
+│   │   │   ├── DealController.java       # /api/deals/**
+│   │   │   ├── AdminController.java      # /api/admin/**
+│   │   │   └── UserController.java       # /api/users/**
+│   │   ├── dto/
+│   │   │   ├── LoginRequest.java
+│   │   │   ├── LoginResponse.java
+│   │   │   ├── DealDto.java
+│   │   │   ├── UserDto.java
+│   │   │   └── ApiResponse.java
+│   │   ├── model/
+│   │   │   ├── User.java
+│   │   │   ├── Deal.java
+│   │   │   └── AuditLog.java
+│   │   ├── repository/
+│   │   │   ├── UserRepository.java
+│   │   │   ├── DealRepository.java
+│   │   │   └── AuditRepository.java
+│   │   ├── service/
+│   │   │   ├── AuthService.java
+│   │   │   ├── DealService.java
+│   │   │   ├── UserService.java
+│   │   │   ├── JwtTokenProvider.java
+│   │   │   └── AuditService.java
+│   │   ├── security/
+│   │   │   ├── JwtAuthenticationFilter.java
+│   │   │   ├── UserDetailsServiceImpl.java
+│   │   │   └── CustomUserDetails.java
+│   │   ├── exception/
+│   │   │   ├── GlobalExceptionHandler.java
+│   │   │   ├── ResourceNotFoundException.java
+│   │   │   └── UnauthorizedException.java
+│   │   └── mapper/
+│   │       ├── DealMapper.java
+│   │       └── UserMapper.java
+│   ├── src/main/resources/
+│   │   ├── application.properties
+│   │   ├── application-dev.properties
+│   │   └── application-prod.properties
+│   ├── src/test/java/com/dealpipeline/  # Unit & Integration tests
+│   │   ├── controller/
+│   │   ├── service/
+│   │   └── repository/
+│   ├── pom.xml                          # Maven dependencies
+│   └── Dockerfile                       # Backend container
+│
+├── frontend/                            # Angular 18 Application
+│   ├── src/app/
+│   │   ├── auth/
+│   │   │   ├── login/
+│   │   │   │   ├── login.component.ts
+│   │   │   │   ├── login.component.html
+│   │   │   │   └── login.component.scss
+│   │   │   ├── register/
+│   │   │   └── auth.module.ts
+│   │   ├── deals/
+│   │   │   ├── deal-list/
+│   │   │   │   ├── deal-list.component.ts
+│   │   │   │   ├── deal-list.component.html
+│   │   │   │   └── deal-list.component.scss
+│   │   │   ├── deal-form/
+│   │   │   ├── deal-detail/
+│   │   │   ├── pipeline-board/
+│   │   │   └── deals.module.ts
+│   │   ├── admin/
+│   │   │   ├── user-management/
+│   │   │   ├── audit-logs/
+│   │   │   └── admin.module.ts
+│   │   ├── shared/
+│   │   │   ├── components/
+│   │   │   │   ├── header/
+│   │   │   │   ├── sidebar/
+│   │   │   │   ├── deal-card/
+│   │   │   │   └── stage-badge/
+│   │   │   ├── directives/
+│   │   │   │   └── role.directive.ts
+│   │   │   ├── pipes/
+│   │   │   │   └── currency-format.pipe.ts
+│   │   │   └── shared.module.ts
+│   │   ├── core/
+│   │   │   ├── services/
+│   │   │   │   ├── auth.service.ts
+│   │   │   │   ├── deal.service.ts
+│   │   │   │   ├── user.service.ts
+│   │   │   │   └── notification.service.ts
+│   │   │   ├── guards/
+│   │   │   │   ├── auth.guard.ts
+│   │   │   │   └── role.guard.ts
+│   │   │   ├── interceptors/
+│   │   │   │   ├── jwt.interceptor.ts
+│   │   │   │   └── error.interceptor.ts
+│   │   │   ├── models/
+│   │   │   │   ├── user.model.ts
+│   │   │   │   ├── deal.model.ts
+│   │   │   │   └── api-response.model.ts
+│   │   │   └── core.module.ts
+│   │   ├── app-routing.module.ts       # Route configuration
+│   │   ├── app.component.ts
+│   │   ├── app.component.html
+│   │   └── app.module.ts
+│   ├── src/environments/
+│   │   ├── environment.ts
+│   │   ├── environment.development.ts
+│   │   └── environment.production.ts
+│   ├── angular.json
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── Dockerfile                       # Frontend container
+│
+├── mongodb/
+│   ├── init-mongo.js                    # Database initialization
+│   └── mongo.conf                       # MongoDB configuration
+│
+├── nginx/
+│   ├── nginx.conf                       # Reverse proxy configuration
+│   └── ssl/                             # SSL certificates
+│
+└── scripts/
+    ├── init-database.sh                 # Database setup script
+    ├── backup-database.sh               # Backup script
+    └── deploy.sh                        # Deployment script

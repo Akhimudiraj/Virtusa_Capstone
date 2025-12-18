@@ -1,0 +1,10 @@
+package com.example.demo.repository;
+
+public interface DealDocumentRepository extends JpaRepository<DealDocument, Long> {
+	 {
+	    
+	    List<DealDocument> findByDealId(Long dealId);
+	    List<DealDocument> findByUserId(Long userId);
+	    void deleteByDealId(Long dealId);
+
+}
