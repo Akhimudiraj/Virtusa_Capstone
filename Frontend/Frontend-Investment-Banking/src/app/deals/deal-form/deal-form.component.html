@@ -1,0 +1,173 @@
+<div class="deal-form-container">
+  <h2>{{ isEditMode ? 'Edit Deal' : 'Create New Deal' }}</h2>
+  
+  <form [formGroup]="dealForm" (ngSubmit)="onSubmit()" *ngIf="!loading; else loadingTemplate">
+    <div class="form-grid">
+      <!-- Client Name -->
+      <mat-form-field appearance="outline">
+        <mat-label>Client Name *</mat-label>
+        <input matInput formControlName="clientName" required>
+        <mat-error *ngIf="f['clientName'].errors?.['required']">
+          Client name is required
+        </mat-error>
+        <mat-error *ngIf="f['clientName'].errors?.['maxlength']">
+          Maximum 200 characters allowed
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Deal Type -->
+      <mat-form-field appearance="outline">
+        <mat-label>Deal Type *</mat-label>
+        <mat-select formControlName="dealType" required>
+          <mat-option *ngFor="let type of dealTypes" [value]="type.value">
+            {{type.label}}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="f['dealType'].errors?.['required']">
+          Deal type is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Sector -->
+      <mat-form-field appearance="outline">
+        <mat-label>Sector *</mat-label>
+        <input matInput formControlName="sector" required>
+        <mat-error *ngIf="f['sector'].errors?.['required']">
+          Sector is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Sub Sector -->
+      <mat-form-field appearance="outline">
+        <mat-label>Sub Sector</mat-label>
+        <input matInput formControlName="subSector">
+      </mat-form-field>
+
+      <!-- Deal Value -->
+      <div class="value-fields">
+        <mat-form-field appearance="outline">
+          <mat-label>Deal Value</mat-label>
+          <input matInput type="number" formControlName="dealValue" min="0">
+          <span matTextPrefix>$</span>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Currency</mat-label>
+          <mat-select formControlName="currency">
+            <mat-option value="USD">USD</mat-option>
+            <mat-option value="EUR">EUR</mat-option>
+            <mat-option value="GBP">GBP</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Probability -->
+      <mat-form-field appearance="outline">
+        <mat-label>Probability (%)</mat-label>
+        <input matInput type="number" formControlName="probability" min="0" max="100">
+        <mat-error *ngIf="f['probability'].errors?.['min'] || f['probability'].errors?.['max']">
+          Probability must be between 0 and 100
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Stage -->
+      <mat-form-field appearance="outline">
+        <mat-label>Stage</mat-label>
+        <mat-select formControlName="currentStage">
+          <mat-option *ngFor="let stage of stages" [value]="stage.value">
+            {{stage.label}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Expected Close Date -->
+      <mat-form-field appearance="outline">
+        <mat-label>Expected Close Date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="expectedCloseDate">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <!-- Assigned To -->
+      <mat-form-field appearance="outline">
+        <mat-label>Assigned To</mat-label>
+        <mat-select formControlName="assignedToId">
+          <mat-option>None</mat-option>
+          <mat-option *ngFor="let user of filteredUsers" [value]="user.id">
+            {{user.firstName}} {{user.lastName}} ({{user.email}})
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Tags -->
+      <mat-form-field appearance="outline" class="tags-field">
+        <mat-label>Tags</mat-label>
+        <mat-chip-grid #chipGrid aria-label="Tags">
+          <mat-chip-row *ngFor="let tag of tags" (removed)="removeTag(tag)">
+            {{tag}}
+            <button matChipRemove>
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip-row>
+          <input 
+            placeholder="New tag..." 
+            [matChipInputFor]="chipGrid"
+            [matChipInputSeparatorKeyCodes]="[13, 188]"
+            (matChipInputTokenEnd)="addTag($event)">
+        </mat-chip-grid>
+      </mat-form-field>
+    </div>
+
+    <!-- Summary -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Summary *</mat-label>
+      <textarea matInput formControlName="summary" rows="4" required></textarea>
+      <mat-error *ngIf="f['summary'].errors?.['required']">
+        Summary is required
+      </mat-error>
+      <mat-error *ngIf="f['summary'].errors?.['maxlength']">
+        Maximum 1000 characters allowed
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Team Members -->
+    <div class="team-section">
+      <h3>Team Members</h3>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Search Team Members</mat-label>
+        <input matInput (input)="filterUsers($event)">
+      </mat-form-field>
+      
+      <div class="team-list">
+        <mat-checkbox 
+          *ngFor="let user of filteredUsers" 
+          [value]="user.id.toString()"
+          (change)="toggleTeamMember($event, user.id)">
+          {{user.firstName}} {{user.lastName}} ({{user.role}})
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button mat-button type="button" (click)="router.navigate(['/deals'])">
+        Cancel
+      </button>
+      <button 
+        mat-raised-button 
+        color="primary" 
+        type="submit"
+        [disabled]="submitting || dealForm.invalid">
+        <span *ngIf="!submitting">{{ isEditMode ? 'Update' : 'Create' }} Deal</span>
+        <mat-spinner diameter="20" *ngIf="submitting"></mat-spinner>
+      </button>
+    </div>
+  </form>
+
+  <ng-template #loadingTemplate>
+    <div class="loading-spinner">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading deal data...</p>
+    </div>
+  </ng-template>
+</div>

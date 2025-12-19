@@ -1,0 +1,57 @@
+<mat-card class="deal-card">
+  <mat-card-header>
+    <mat-card-title>{{deal.clientName}}</mat-card-title>
+    <mat-card-subtitle>{{deal.dealId}}</mat-card-subtitle>
+    <span class="deal-value">{{formatCurrency(deal.dealValue)}}</span>
+  </mat-card-header>
+  
+  <mat-card-content>
+    <div class="deal-info">
+      <div class="info-row">
+        <span class="label">Type:</span>
+        <span class="value">{{deal.dealType | titlecase}}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Sector:</span>
+        <span class="value">{{deal.sector}}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Stage:</span>
+        <span class="stage-badge" [ngClass]="getStageClass(deal.currentStage)">
+          {{deal.currentStage | titlecase}}
+        </span>
+      </div>
+      <div class="info-row">
+        <span class="label">Probability:</span>
+        <span class="value">{{deal.probability}}%</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Created By:</span>
+        <span class="value">{{deal.createdByName}}</span>
+      </div>
+      <div class="summary">
+        {{deal.summary | truncate:150}}
+      </div>
+    </div>
+  </mat-card-content>
+  
+  <mat-card-actions *ngIf="showActions">
+    <button mat-button color="primary" (click)="onView()">
+      <mat-icon>visibility</mat-icon>
+      View
+    </button>
+    <button mat-button color="accent" (click)="onEdit()">
+      <mat-icon>edit</mat-icon>
+      Edit
+    </button>
+    
+    <mat-form-field appearance="outline" class="stage-select">
+      <mat-label>Change Stage</mat-label>
+      <mat-select [value]="deal.currentStage" (selectionChange)="onStageChange($event.value)">
+        <mat-option *ngFor="let stage of stages" [value]="stage.value">
+          {{stage.label}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </mat-card-actions>
+</mat-card>

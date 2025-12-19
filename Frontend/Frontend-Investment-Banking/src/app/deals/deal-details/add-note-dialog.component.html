@@ -1,0 +1,41 @@
+<h2 mat-dialog-title>Add Note</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="noteForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Note Type</mat-label>
+      <mat-select formControlName="noteType">
+        <mat-option *ngFor="let type of noteTypes" [value]="type.value">
+          {{type.label}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Note Content *</mat-label>
+      <textarea matInput formControlName="content" rows="5" required></textarea>
+      <mat-error *ngIf="f['content'].errors?.['required']">
+        Note content is required
+      </mat-error>
+      <mat-error *ngIf="f['content'].errors?.['maxlength']">
+        Maximum 1000 characters allowed
+      </mat-error>
+    </mat-form-field>
+
+    <mat-checkbox formControlName="isPrivate">
+      Private Note (only visible to you)
+    </mat-checkbox>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button 
+    mat-raised-button 
+    color="primary" 
+    (click)="onSubmit()"
+    [disabled]="submitting || noteForm.invalid">
+    <span *ngIf="!submitting">Add Note</span>
+    <mat-spinner diameter="20" *ngIf="submitting"></mat-spinner>
+  </button>
+</mat-dialog-actions>

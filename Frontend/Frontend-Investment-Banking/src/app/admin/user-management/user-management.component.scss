@@ -1,0 +1,103 @@
+.user-management-container {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+
+  h1 {
+    margin: 0;
+    color: #333;
+    font-weight: 500;
+  }
+}
+
+.search-bar {
+  margin-bottom: 20px;
+
+  .full-width {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+.table-container {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.role-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: white;
+  display: inline-block;
+}
+
+.role-admin {
+  background-color: #9c27b0;
+}
+
+.role-user {
+  background-color: #2196f3;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: white;
+  display: inline-block;
+}
+
+.active {
+  background-color: #4caf50;
+}
+
+.inactive {
+  background-color: #f44336;
+}
+
+.role-actions {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 10px;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  text-align: center;
+
+  p {
+    margin-top: 20px;
+    color: #666;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .search-bar .full-width {
+    max-width: 100%;
+  }
+}

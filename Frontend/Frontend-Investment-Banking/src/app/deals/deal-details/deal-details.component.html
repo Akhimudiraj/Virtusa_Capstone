@@ -1,0 +1,198 @@
+<div class="deal-details-container" *ngIf="deal && !loading; else loadingTemplate">
+  <!-- Header Section -->
+  <div class="header">
+    <div class="header-left">
+      <button mat-button routerLink="/deals">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Deals
+      </button>
+      <h1>{{deal.clientName}}</h1>
+      <span class="deal-id">{{deal.dealId}}</span>
+    </div>
+    
+    <div class="header-right">
+      <button mat-raised-button color="accent" [routerLink]="['/deals', deal.id, 'edit']">
+        <mat-icon>edit</mat-icon>
+        Edit Deal
+      </button>
+      <button mat-button color="warn" (click)="deleteDeal()" *appHasRole="'ADMIN'">
+        <mat-icon>delete</mat-icon>
+        Delete
+      </button>
+    </div>
+  </div>
+
+  <!-- Deal Info Cards -->
+  <div class="info-grid">
+    <!-- Basic Info Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Deal Information</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-row">
+          <span class="label">Client Name:</span>
+          <span class="value">{{deal.clientName}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Deal Type:</span>
+          <span class="value">{{deal.dealType | titlecase}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Sector:</span>
+          <span class="value">{{deal.sector}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Sub Sector:</span>
+          <span class="value">{{deal.subSector || 'N/A'}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Tags:</span>
+          <span class="value">
+            <mat-chip-listbox>
+              <mat-chip-option *ngFor="let tag of deal.tags" selected>
+                {{tag}}
+              </mat-chip-option>
+              <mat-chip-option *ngIf="deal.tags.length === 0">
+                No tags
+              </mat-chip-option>
+            </mat-chip-listbox>
+          </span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Financial Info Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Financial Details</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-row">
+          <span class="label">Deal Value:</span>
+          <span class="value deal-value" (click)="updateDealValue()">
+            {{formatCurrency(deal.dealValue, deal.currency)}}
+            <mat-icon *appHasRole="'ADMIN'" class="edit-icon">edit</mat-icon>
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="label">Currency:</span>
+          <span class="value">{{deal.currency}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Expected Close:</span>
+          <span class="value">{{deal.expectedCloseDate ? (deal.expectedCloseDate | date:'mediumDate') : 'Not set'}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Created:</span>
+          <span class="value">{{deal.createdAt | date:'medium'}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Last Updated:</span>
+          <span class="value">{{deal.updatedAt | date:'medium'}}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Status Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Deal Status</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-row">
+          <span class="label">Current Stage:</span>
+          <span class="value">
+            <span class="stage-badge" [ngClass]="getStageClass(deal.currentStage)">
+              {{deal.currentStage | titlecase}}
+            </span>
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="label">Probability:</span>
+          <span class="value">
+            <div class="probability-container">
+              <div class="probability-bar">
+                <div class="probability-fill" [style.width.%]="deal.probability"></div>
+              </div>
+              <span class="probability-text">{{deal.probability}}%</span>
+            </div>
+          </span>
+        </div>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Change Stage</mat-label>
+          <mat-select [value]="deal.currentStage" (selectionChange)="updateDealStage($event.value)">
+            <mat-option *ngFor="let stage of stages" [value]="stage.value">
+              {{stage.label}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Team Card -->
+    <mat-card class="info-card">
+      <mat-card-header>
+        <mat-card-title>Team & Contacts</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="info-row">
+          <span class="label">Created By:</span>
+          <span class="value">{{deal.createdByName}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Assigned To:</span>
+          <span class="value">{{deal.assignedToName || 'Not assigned'}}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Team Members:</span>
+          <span class="value">{{deal.teamMemberIds?.length || 0}} members</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Notes:</span>
+          <span class="value">{{deal.notesCount}} notes</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Contacts:</span>
+          <span class="value">{{deal.contactsCount}} contacts</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Summary Section -->
+  <mat-card class="summary-card">
+    <mat-card-header>
+      <mat-card-title>Deal Summary</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p class="summary-text">{{deal.summary}}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Notes Section -->
+  <div class="notes-section">
+    <div class="notes-header">
+      <h2>Notes</h2>
+      <button mat-raised-button color="primary" (click)="openAddNoteDialog()">
+        <mat-icon>add_comment</mat-icon>
+        Add Note
+      </button>
+    </div>
+
+    <div *ngIf="notes.length === 0" class="no-notes">
+      <mat-icon>notes</mat-icon>
+      <p>No notes yet. Add your first note.</p>
+    </div>
+
+    <!-- Notes will be displayed here -->
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading deal details...</p>
+  </div>
+</ng-template>

@@ -1,0 +1,134 @@
+<div class="user-management-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>User Management</h1>
+    <button mat-raised-button color="primary" (click)="openCreateUserDialog()">
+      <mat-icon>person_add</mat-icon>
+      Add New User
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Search Users</mat-label>
+      <input matInput [(ngModel)]="searchTerm" (keyup)="applyFilter()" placeholder="Search by name, email, or username">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <!-- Users Table -->
+  <div class="table-container" *ngIf="!loading; else loadingTemplate">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z1">
+      <!-- Username Column -->
+      <ng-container matColumnDef="username">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Username</th>
+        <td mat-cell *matCellDef="let user">{{user.username}}</td>
+      </ng-container>
+
+      <!-- Email Column -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+        <td mat-cell *matCellDef="let user">{{user.email}}</td>
+      </ng-container>
+
+      <!-- First Name Column -->
+      <ng-container matColumnDef="firstName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>First Name</th>
+        <td mat-cell *matCellDef="let user">{{user.firstName || '-'}}</td>
+      </ng-container>
+
+      <!-- Last Name Column -->
+      <ng-container matColumnDef="lastName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Last Name</th>
+        <td mat-cell *matCellDef="let user">{{user.lastName || '-'}}</td>
+      </ng-container>
+
+      <!-- Role Column -->
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Role</th>
+        <td mat-cell *matCellDef="let user">
+          <span class="role-badge" [ngClass]="{'role-admin': user.role === 'ADMIN', 'role-user': user.role === 'USER'}">
+            {{user.role}}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Department Column -->
+      <ng-container matColumnDef="department">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+        <td mat-cell *matCellDef="let user">{{user.department || '-'}}</td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="isActive">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <td mat-cell *matCellDef="let user">
+          <span class="status-badge" [ngClass]="{'active': user.isActive, 'inactive': !user.isActive}">
+            {{user.isActive ? 'Active' : 'Inactive'}}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Last Login Column -->
+      <ng-container matColumnDef="lastLogin">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Last Login</th>
+        <td mat-cell *matCellDef="let user">{{formatDate(user.lastLogin)}}</td>
+      </ng-container>
+
+      <!-- Deal Count Column -->
+      <ng-container matColumnDef="dealCount">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Deals</th>
+        <td mat-cell *matCellDef="let user">{{user.dealCount || 0}}</td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let user">
+          <button mat-icon-button color="primary" (click)="openEditUserDialog(user)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          
+          <button mat-icon-button 
+                  [color]="user.isActive ? 'warn' : 'primary'" 
+                  (click)="toggleUserStatus(user)"
+                  [matTooltip]="user.isActive ? 'Deactivate User' : 'Activate User'">
+            <mat-icon>{{user.isActive ? 'person_off' : 'person_add'}}</mat-icon>
+          </button>
+
+          <!-- Role Change Buttons -->
+          <div class="role-actions" *ngIf="user.id !== authService.currentUserValue?.id">
+            <button mat-icon-button 
+                    *ngIf="user.role === 'USER'"
+                    color="accent"
+                    (click)="updateUserRole(user, 'ADMIN')"
+                    matTooltip="Make Admin">
+              <mat-icon>admin_panel_settings</mat-icon>
+            </button>
+            
+            <button mat-icon-button 
+                    *ngIf="user.role === 'ADMIN'"
+                    color="warn"
+                    (click)="updateUserRole(user, 'USER')"
+                    matTooltip="Make User">
+              <mat-icon>person</mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" showFirstLastButtons></mat-paginator>
+  </div>
+
+  <ng-template #loadingTemplate>
+    <div class="loading-spinner">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading users...</p>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,57 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="sidenav.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  
+  <span class="app-title">{{title}}</span>
+  
+  <span class="spacer"></span>
+  
+  <div *ngIf="isLoggedIn" class="user-info">
+    <span class="user-name">{{userName}}</span>
+    <button mat-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </div>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active">
+        <mat-icon>dashboard</mat-icon>
+        Dashboard
+      </a>
+      
+      <a mat-list-item routerLink="/deals" routerLinkActive="active">
+        <mat-icon>business_center</mat-icon>
+        Deal Pipeline
+      </a>
+      
+      <a mat-list-item routerLink="/deals/create" routerLinkActive="active">
+        <mat-icon>add_circle</mat-icon>
+        Create Deal
+      </a>
+      
+      <div *ngIf="isAdmin">
+        <mat-divider></mat-divider>
+        <h3 mat-subheader>Admin</h3>
+        <a mat-list-item routerLink="/admin/users" routerLinkActive="active">
+          <mat-icon>people</mat-icon>
+          User Management
+        </a>
+        <a mat-list-item routerLink="/admin/audit" routerLinkActive="active">
+          <mat-icon>history</mat-icon>
+          Audit Logs
+        </a>
+      </div>
+    </mat-nav-list>
+  </mat-sidenav>
+  
+  <mat-sidenav-content>
+    <div class="content-container">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,91 @@
+<div class="pipeline-board-container">
+  <!-- Header -->
+  <div class="board-header">
+    <h1>Deal Pipeline Board</h1>
+    <div class="pipeline-stats">
+      <div class="stat-card">
+        <mat-icon class="stat-icon">business_center</mat-icon>
+        <div class="stat-content">
+          <span class="stat-value">{{totalDeals}}</span>
+          <span class="stat-label">Total Deals</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <mat-icon class="stat-icon">attach_money</mat-icon>
+        <div class="stat-content">
+          <span class="stat-value">{{formatCurrency(totalValue)}}</span>
+          <span class="stat-label">Total Value</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pipeline Board -->
+  <div class="pipeline-board" *ngIf="!loading; else loadingTemplate">
+    <div class="board-columns" cdkDropListGroup>
+      <div *ngFor="let stage of stages" class="stage-column">
+        <div class="column-header" [ngClass]="getStageClass(stage.stage)">
+          <h3>{{stage.label}}</h3>
+          <div class="column-stats">
+            <span class="deal-count">{{stage.summary?.dealCount || stage.deals.length}} deals</span>
+            <span class="deal-value">{{formatCurrency(stage.summary?.totalValue || 0)}}</span>
+          </div>
+        </div>
+        
+        <div 
+          class="deal-list"
+          cdkDropList
+          [cdkDropListData]="stage.deals"
+          [cdkDropListConnectedTo]="getConnectedLists()"
+          (cdkDropListDropped)="drop($event, stage.stage)">
+          
+          <div 
+            class="deal-card" 
+            *ngFor="let deal of stage.deals" 
+            cdkDrag
+            [routerLink]="['/deals', deal.id]">
+            
+            <div class="deal-header">
+              <h4>{{deal.clientName}}</h4>
+              <span class="deal-value">{{formatCurrency(deal.dealValue)}}</span>
+            </div>
+            
+            <div class="deal-info">
+              <span class="deal-type">{{deal.dealType | titlecase}}</span>
+              <span class="deal-probability">{{deal.probability}}%</span>
+            </div>
+            
+            <div class="deal-summary">
+              {{deal.summary | truncate:100}}
+            </div>
+            
+            <div class="deal-footer">
+              <span class="created-by">{{deal.createdByName}}</span>
+              <span class="drag-handle" cdkDragHandle>
+                <mat-icon>drag_indicator</mat-icon>
+              </span>
+            </div>
+          </div>
+          
+          <div *ngIf="stage.deals.length === 0" class="empty-state">
+            <mat-icon>inbox</mat-icon>
+            <p>No deals in this stage</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loadingTemplate>
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading pipeline data...</p>
+    </div>
+  </ng-template>
+
+  <!-- Instructions -->
+  <div class="instructions">
+    <mat-icon>info</mat-icon>
+    <p>Drag and drop deals between columns to update their stage. Click on any deal to view details.</p>
+  </div>
+</div>
